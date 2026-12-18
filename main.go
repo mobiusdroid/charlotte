@@ -52,7 +52,7 @@ func main() {
 
 	c := colly.NewCollector(
 		colly.UserAgent("Sitemap Generator"),
-		colly.AllowedDomains(parsed_url.Host),
+		colly.AllowedDomains(parsed_url.Hostname()),
 		colly.URLFilters(
 			regexp.MustCompile("(http|https)://.+$"),
 		),
