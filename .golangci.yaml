@@ -1,0 +1,9 @@
+version: "2"
+linters:
+  settings:
+    errcheck:
+      exclude-functions:
+        # bufio.Writer remembers the first error and Flush returns it.
+        - (*bufio.Writer).WriteString
+        # One failed link shouldn't stop the crawl.
+        - (*github.com/gocolly/colly/v2.Collector).Visit
