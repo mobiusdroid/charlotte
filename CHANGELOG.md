@@ -18,6 +18,7 @@ First release.
 - Fixed issue where an overwritten sitemap could become corrupted
 - Fix date issue where the Format call was producing the wrong dates
 - Added support for using a port number with URLs
+- Added some error handling for unreachable URLs and require http or https
 
 [Unreleased]: https://github.com/mobiusdroid/charlotte/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/mobiusdroid/charlotte/releases/tag/v0.1.0
