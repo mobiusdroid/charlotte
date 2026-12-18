@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/gocolly/colly/v2"
@@ -64,7 +65,7 @@ func main() {
 	)
 
 	c.OnHTML("a[href]", func(e *colly.HTMLElement) {
-		link := e.Attr("href")
+		link := strings.Split(e.Attr("href"), "#")[0]
 		c.Visit(e.Request.AbsoluteURL(link))
 	})
 
@@ -92,6 +93,10 @@ func main() {
 
 	datawriter.WriteString("</urlset>")
 
-	datawriter.Flush()
-	file.Close()
+	if err := datawriter.Flush(); err != nil {
+		panic(err)
+	}
+	if err := file.Close(); err != nil {
+		panic(err)
+	}
 }
