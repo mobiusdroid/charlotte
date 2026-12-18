@@ -40,6 +40,11 @@ func main() {
 		panic(err)
 	}
 
+	if (parsed_url.Scheme != "http" && parsed_url.Scheme != "https") || parsed_url.Hostname() == "" {
+		fmt.Fprintln(os.Stderr, "URL must begin with http:// or https://")
+		os.Exit(1)
+	}
+
 	file, err := os.OpenFile(*filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
 	if err != nil {
 		panic(err)
@@ -79,7 +84,11 @@ func main() {
 		datawriter.WriteString(" </url>\n")
 	})
 
-	c.Visit(*address)
+	err = c.Visit(*address)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Could not crawl", *address+":", err)
+		os.Exit(1)
+	}
 
 	datawriter.WriteString("</urlset>")
 
